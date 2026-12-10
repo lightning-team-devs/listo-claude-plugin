@@ -19,7 +19,7 @@ Then run `/mcp`, choose `listo` and sign in with your Listo account.
 ## Links
 
 - For agents: https://www.listomanager.com/agentes · https://www.listomanager.com/llms.txt
-- Privacy: https://www.listomanager.com/privacidad · Terms: https://www.listomanager.com/terminos
+- Privacy: https://www.listomanager.com/privacy · Terms: https://www.listomanager.com/terms
 - Support: info@lightningteam.co
 
 MIT licensed.

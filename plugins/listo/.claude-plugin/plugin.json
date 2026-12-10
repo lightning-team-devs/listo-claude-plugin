@@ -21,8 +21,8 @@
   "icon": "./logo.png",
   "documentationUrl": "https://www.listomanager.com/agentes",
   "supportUrl": "mailto:info@lightningteam.co",
-  "privacyPolicyUrl": "https://www.listomanager.com/privacidad",
-  "termsOfServiceUrl": "https://www.listomanager.com/terminos",
+  "privacyPolicyUrl": "https://www.listomanager.com/privacy",
+  "termsOfServiceUrl": "https://www.listomanager.com/terms",
   "license": "MIT",
   "repository": "https://github.com/lightning-team-devs/listo-claude-plugin"
 }

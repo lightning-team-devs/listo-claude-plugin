@@ -24,5 +24,5 @@ A Listo account in an organization (https://www.listomanager.com). Creating and 
 ## Docs and support
 
 - For agents: https://www.listomanager.com/agentes and https://www.listomanager.com/llms.txt
-- Privacy: https://www.listomanager.com/privacidad · Terms: https://www.listomanager.com/terminos
+- Privacy: https://www.listomanager.com/privacy · Terms: https://www.listomanager.com/terms
 - Support: info@lightningteam.co
