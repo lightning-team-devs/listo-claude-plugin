@@ -1,0 +1,28 @@
+{
+  "name": "listo",
+  "displayName": "Listo",
+  "version": "1.0.0",
+  "description": "Plan, create, review and schedule social media posts in Listo, the social media manager with an agency's method built in: pillars, format mix, cadence, brand consistency, visual and spelling review, sizes per network and client approval.",
+  "author": {
+    "name": "Listo",
+    "url": "https://www.listomanager.com"
+  },
+  "homepage": "https://www.listomanager.com/agentes",
+  "keywords": [
+    "social media",
+    "marketing",
+    "agency",
+    "instagram",
+    "facebook",
+    "linkedin",
+    "content calendar",
+    "mcp"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://www.listomanager.com/agentes",
+  "supportUrl": "mailto:info@lightningteam.co",
+  "privacyPolicyUrl": "https://www.listomanager.com/privacidad",
+  "termsOfServiceUrl": "https://www.listomanager.com/terminos",
+  "license": "MIT",
+  "repository": "https://github.com/lightning-team-devs/listo-claude-plugin"
+}

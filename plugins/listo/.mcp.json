@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "listo": { "type": "http", "url": "https://www.listomanager.com/api/mcp" }
+  }
+}

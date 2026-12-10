@@ -1,0 +1,22 @@
+# Keeps the plugin's skill equal to the guide Listo serves (built from the same source as the MCP server).
+name: Sync skill
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the served skill
+        run: curl -fsS https://www.listomanager.com/api/skill -o plugins/listo/skills/listo/SKILL.md
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet; then echo "Skill up to date"; exit 0; fi
+          git config user.name "listo-bot"
+          git config user.email "info@lightningteam.co"
+          git commit -am "Sync skill from listomanager.com/api/skill"
+          git push

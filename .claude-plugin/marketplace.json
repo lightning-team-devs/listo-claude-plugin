@@ -1,0 +1,12 @@
+{
+  "name": "listo",
+  "owner": { "name": "Listo", "url": "https://www.listomanager.com" },
+  "metadata": { "description": "Listo's plugins for Claude: the social media manager with an agency's method built in." },
+  "plugins": [
+    {
+      "name": "listo",
+      "source": "./plugins/listo",
+      "description": "Plan, create, review and schedule social media posts in Listo, the social media manager with an agency's method built in."
+    }
+  ]
+}
