@@ -53,23 +53,23 @@ Vertical video (9:16) for reels and shorts; durations and ratios are checked per
 
 ## Tools
 
-- `list_projects`: The organizations and projects (brands) you work on in Listo, with their ids.
+- `list_projects`: The organizations and projects (brands) the signed-in person works on in Listo, with their ids.
 - `get_project`: A project's data: settings (time zone; content plan with pillars, format mix and cadence), brand profile, connected social accounts, counts of posts and tasks, and what needs attention (posts to approve, networks missing, failed posts).
 - `get_balance`: The organization's budget in USD: plan, used, top-ups, money held for approved posts and what's available.
 - `get_brand_kit`: The project's brand kit: logos, colors, fonts, name and signature.
-- `update_brand_kit`: Saves logos, colors, fonts, name or signature in the brand kit (designs and videos use it). Send only what changes; null removes a field. Logos must be library images (media:<id>). Only when the person asked to change the brand kit.
-- `list_media`: Browses the project's library (photos, videos, logos, generated images) by folder or name. Each file has an id: use media:<id> wherever a file is needed (post media, brand kit logos).
-- `list_designs`: Lists the project's Studio designs (by folder or name). A design can be a post's image (design_id).
+- `update_brand_kit`: Changes the project's brand kit: logos, colors, fonts, name or signature. Designs and videos made in Listo use it. Only the fields sent change, and null removes one. Logos are images from the project's library.
+- `list_media`: Lists the files in the project's library (photos, videos, logos, generated images) by folder or name. Each file comes with its id; media:<id> is the form the other tools accept for a file.
+- `list_designs`: Lists the project's Studio designs by folder or name, with their ids. A design can be the image of a post.
 - `list_posts`: The project's calendar: posts in a date range, by status, or by id.
-- `create_posts`: Creates posts in the project's calendar, waiting for approval (the date is a proposal until approved). Each costs one post creation, charged now even if it stays a draft. The answer has per-network `checks`: fix errors with update_post. Media from the library as media:<id>.
-- `update_post`: Edits a post (copy, date, networks, design, media, format). An approved post that changes goes back to waiting for approval. `media` replaces its media; design_id null removes the design.
-- `review_post`: Quality review before presenting a post: a proofreader reads the copy and the text in its images (spelling, wrong or contradictory data, cut-off text, sensitive content), plus the per-network checks. Fix the blocking issues. Uses a little AI from the balance; the team sees the result in the calendar.
-- `delete_posts`: Deletes posts that weren't published (and their copies in connected calendars). Their creation charge isn't refunded; publication money held for them is freed. Only when the person asked for it.
-- `approve_post`: Approves a post: it publishes by itself on its date (or stays approved without a date). Holds its publication cost. `scheduled_at` confirms or changes the date; null approves it without one. Only when the person asked for it.
-- `reject_post`: Sends a post back (not approved): it won't publish until reworked.
-- `reschedule_post`: Moves a post to another date; an approved post stays approved and publishes on the new date.
-- `publish_post`: Publishes an approved post to its networks right now (public and not reversible from Listo). Only when the person asked for it.
-- `connection_link`: A link for the owner of the brand's social accounts to connect them to the project (no password sharing; it takes a minute). Returns the link and a message ready to send. `replace` reconnects networks already connected.
+- `create_posts`: Creates posts in the project's calendar with status "waiting for approval"; their date is a proposal until a person approves them, and nothing is published. Each post costs US$0.40, charged on creation and not refunded if it is deleted. Returns the new posts with the result of checking them against each network's rules (`checks`).
+- `update_post`: Changes the copy, date, networks, design, media or format of a post that has not been published. Only the fields sent change; `media` replaces the post's whole list of files. An approved post that is edited goes back to waiting for approval. Returns the post as saved and its per-network `checks`.
+- `review_post`: Runs a quality review of one post: a proofreader reads the copy and the text in its images (spelling, wrong or contradictory data, cut-off text, sensitive content), and each network's rules are checked. Returns the issues found, marking the ones that block publication; the post itself is not changed. Uses a little AI from the balance. The team sees the result in the calendar.
+- `delete_posts`: Permanently deletes posts that have not been published, with their copies in connected calendars. Their creation charge is not refunded; money held for their publication is freed. Published posts are not deleted.
+- `approve_post`: Approves a post. With a date it is scheduled and publishes by itself at that time; without one it stays approved. Holds its publication cost (US$0.15 per network), charged when it is published. `scheduled_at` can confirm, change or remove the date.
+- `reject_post`: Marks a post as not approved. It will not be published, and the money held for its publication is freed. Editing the post later returns it to waiting for approval.
+- `reschedule_post`: Moves a post that has not been published to another date. An approved post stays approved and publishes on the new date.
+- `publish_post`: Publishes an approved post on its networks immediately. The publication is public and cannot be undone from Listo. Costs US$0.15 per network, charged for the networks where it goes out.
+- `connection_link`: Creates a link with which the owner of the brand's social accounts connects them to the project, without sharing passwords. Returns the link, its expiry date and a message ready to send; Listo does not send it to anyone.
 
 Media example: `media: [{ "url": "media:3f2a…", "type": "image" }]`. `media` in `update_post` replaces the post's media; send the full list. `reschedule_post` keeps the approval; `update_post` with a new date on an approved post sends it back to approval.
 
